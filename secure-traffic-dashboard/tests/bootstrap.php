@@ -161,6 +161,63 @@ if ( ! function_exists( 'delete_transient' ) ) {
 	}
 }
 
+// Environment shims backed by globals so tests can vary them.
+$GLOBALS['std_test_is_ssl']           = false;
+$GLOBALS['std_test_site_transients']  = array();
+$GLOBALS['std_test_users']            = array();
+
+if ( ! function_exists( 'is_ssl' ) ) {
+	function is_ssl() {
+		return (bool) $GLOBALS['std_test_is_ssl'];
+	}
+}
+if ( ! function_exists( 'get_site_transient' ) ) {
+	function get_site_transient( $key ) {
+		return array_key_exists( $key, $GLOBALS['std_test_site_transients'] ) ? $GLOBALS['std_test_site_transients'][ $key ] : false;
+	}
+}
+if ( ! function_exists( 'get_user_by' ) ) {
+	function get_user_by( $field, $value ) {
+		return in_array( $value, $GLOBALS['std_test_users'], true ) ? (object) array( 'user_login' => $value ) : false;
+	}
+}
+if ( ! function_exists( 'get_bloginfo' ) ) {
+	function get_bloginfo( $show = '' ) {
+		return 'version' === $show ? '6.5' : '';
+	}
+}
+if ( ! function_exists( 'remove_query_arg' ) ) {
+	function remove_query_arg( $key, $url ) {
+		$parts = explode( '?', (string) $url, 2 );
+		if ( ! isset( $parts[1] ) ) {
+			return $url;
+		}
+		$kept = array();
+		foreach ( explode( '&', $parts[1] ) as $pair ) {
+			$name = explode( '=', $pair, 2 );
+			if ( $name[0] !== $key ) {
+				$kept[] = $pair;
+			}
+		}
+		return $kept ? $parts[0] . '?' . implode( '&', $kept ) : $parts[0];
+	}
+}
+if ( ! function_exists( 'is_user_logged_in' ) ) {
+	function is_user_logged_in() {
+		return false;
+	}
+}
+if ( ! function_exists( '__return_false' ) ) {
+	function __return_false() {
+		return false;
+	}
+}
+if ( ! function_exists( '__return_empty_string' ) ) {
+	function __return_empty_string() {
+		return '';
+	}
+}
+
 // Load the classes under test.
 $base = dirname( __DIR__ ) . '/includes/';
 require_once $base . 'class-std-helpers.php';
@@ -168,6 +225,8 @@ require_once $base . 'class-std-settings.php';
 require_once $base . 'class-std-geoip.php';
 require_once $base . 'class-std-mitigation.php';
 require_once $base . 'class-std-firewall.php';
+require_once $base . 'class-std-hardening.php';
+require_once $base . 'class-std-health.php';
 
 /**
  * Reset the static settings cache so each test sees fresh option values.
@@ -184,6 +243,9 @@ function std_test_reset_settings_cache() {
 function std_test_reset() {
 	std_test_reset_options();
 	std_test_reset_settings_cache();
+	$GLOBALS['std_test_is_ssl']          = false;
+	$GLOBALS['std_test_site_transients'] = array();
+	$GLOBALS['std_test_users']           = array();
 	foreach ( array( 'HTTP_CF_IPCOUNTRY', 'HTTP_CLOUDFRONT_VIEWER_COUNTRY', 'HTTP_X_GEO_COUNTRY', 'HTTP_X_COUNTRY_CODE', 'HTTP_GEOIP_COUNTRY_CODE' ) as $h ) {
 		unset( $_SERVER[ $h ] );
 	}

@@ -357,6 +357,94 @@
 	}
 
 	/* ---------------------------------------------------------------- *
+	 * Status tab: one-click fixes
+	 * ---------------------------------------------------------------- */
+
+	var STATUS_ICONS = {
+		good: 'dashicons-yes-alt',
+		warn: 'dashicons-warning',
+		bad: 'dashicons-dismiss',
+		info: 'dashicons-info'
+	};
+
+	function scoreBand( score ) {
+		if ( score >= 80 ) { return 'good'; }
+		if ( score >= 50 ) { return 'warn'; }
+		return 'bad';
+	}
+
+	/**
+	 * Rebuild the posture list from a server response. Every server value is
+	 * inserted as a text node.
+	 *
+	 * @param {Array} items
+	 */
+	function renderHealth( items ) {
+		var statuses = D.statuses || {};
+		var $list = $( '#std-health-list' ).empty();
+
+		$.each( items || [], function ( _, item ) {
+			var status = item.status || 'info';
+			var $li = $( '<li/>' ).addClass( 'std-health-' + status ).attr( 'data-id', item.id || '' );
+
+			$( '<span/>' ).addClass( 'dashicons ' + ( STATUS_ICONS[ status ] || STATUS_ICONS.info ) ).appendTo( $li );
+
+			var $body = $( '<div class="std-health-body"/>' ).appendTo( $li );
+			var $strong = $( '<strong/>' ).text( item.label || '' ).appendTo( $body );
+			$( '<span class="std-health-tag"/>' ).text( statuses[ status ] || '' ).appendTo( $strong );
+			$( '<span class="std-health-advice"/>' ).text( item.advice || '' ).appendTo( $body );
+
+			if ( item.fix ) {
+				$( '<button type="button" class="button button-small std-fix-btn"/>' )
+					.attr( 'data-id', item.id )
+					.text( i18n.fix || 'Fix' )
+					.appendTo( $li );
+			}
+
+			$list.append( $li );
+		} );
+	}
+
+	function renderScore( score ) {
+		$( '#std-score-num' ).text( score );
+		$( '#std-score-ring' )
+			.removeClass( 'std-score-good std-score-warn std-score-bad' )
+			.addClass( 'std-score-' + scoreBand( score ) )
+			.css( '--std-score', score );
+	}
+
+	function bindStatus() {
+		$( document ).on( 'click', '.std-fix-btn', function () {
+			var $btn = $( this );
+			var id = $btn.data( 'id' );
+
+			// Leaving monitor-only mode starts blocking live traffic, so it is
+			// confirmed like the other enforcement actions.
+			if ( id === 'enforcement' && ! window.confirm( i18n.confirmEnforce || '' ) ) {
+				return;
+			}
+
+			$btn.prop( 'disabled', true ).text( i18n.fixing || '…' );
+
+			ajax( 'std_apply_fix', { id: id } )
+				.done( function ( res ) {
+					if ( res && res.success && res.data ) {
+						renderScore( res.data.score );
+						renderHealth( res.data.items );
+						toast( i18n.fixed || '', 'success' );
+					} else {
+						$btn.prop( 'disabled', false ).text( i18n.fix || 'Fix' );
+						toast( ( res && res.data && res.data.message ) || i18n.error, 'error' );
+					}
+				} )
+				.fail( function () {
+					$btn.prop( 'disabled', false ).text( i18n.fix || 'Fix' );
+					toast( i18n.error, 'error' );
+				} );
+		} );
+	}
+
+	/* ---------------------------------------------------------------- *
 	 * Init
 	 * ---------------------------------------------------------------- */
 
@@ -366,6 +454,7 @@
 		bindMitigation();
 		bindWizard();
 		bindControls();
+		bindStatus();
 
 		if ( activeTab === 'traffic' ) {
 			loadTable( 'traffic' );

@@ -42,6 +42,7 @@ class STD_Ajax {
 			'std_unblock',
 			'std_block_country',
 			'std_complete_wizard',
+			'std_apply_fix',
 		);
 
 		foreach ( $actions as $action ) {
@@ -238,5 +239,47 @@ class STD_Ajax {
 		$this->guard();
 		update_option( 'std_wizard_complete', 1 );
 		wp_send_json_success();
+	}
+
+	/**
+	 * Apply a one-click fix from the Status tab and return the refreshed
+	 * posture so the dashboard can re-render without a page load.
+	 *
+	 * Only the setting changes listed in STD_Health::fix_map() are accepted.
+	 *
+	 * @return void
+	 */
+	public function ajax_apply_fix() {
+		$this->guard();
+
+		$id  = isset( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '';
+		$map = STD_Health::fix_map();
+
+		if ( '' === $id || ! isset( $map[ $id ] ) ) {
+			wp_send_json_error( array( 'message' => __( 'Unknown recommendation.', 'secure-traffic-dashboard' ) ), 400 );
+		}
+
+		list( $key, $value ) = $map[ $id ];
+
+		$settings         = STD_Settings::get_settings();
+		$settings[ $key ] = $value;
+		update_option( STD_Settings::OPTION, $settings );
+		STD_Settings::flush_cache();
+
+		// The constant is read lazily, so defining it now makes the re-checked
+		// item reflect the change in this same response.
+		if ( 'file_edit' === $id ) {
+			STD_Hardening::disable_file_edit();
+		}
+
+		$health = STD_Health::checks();
+
+		wp_send_json_success(
+			array(
+				'fixed' => $id,
+				'score' => $health['score'],
+				'items' => $health['items'],
+			)
+		);
 	}
 }

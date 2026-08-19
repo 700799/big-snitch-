@@ -3,7 +3,7 @@
  * Plugin Name:       SecureTraffic Dashboard
  * Plugin URI:        https://example.com/secure-traffic-dashboard
  * Description:       A comprehensive admin dashboard to monitor inbound traffic and login attempts, geolocate request origins, apply mitigations (IP/country blocking, rate limiting, login lockdown, basic firewall) and measure the before/after security impact.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            SecureTraffic
@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * ---------------------------------------------------------------------------
  */
 
-define( 'STD_VERSION', '1.1.0' );
+define( 'STD_VERSION', '1.2.0' );
 
 /**
  * Database schema version. Bump this when the table structure changes so the
