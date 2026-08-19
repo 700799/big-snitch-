@@ -106,15 +106,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 </div>
 
 <div class="std-panel std-recommendations">
-	<h3><span class="dashicons dashicons-lightbulb"></span> <?php esc_html_e( 'Breach-avoidance recommendations', 'secure-traffic-dashboard' ); ?></h3>
-	<ul>
-		<li><?php esc_html_e( 'Enable two-factor authentication (2FA) for all administrator accounts.', 'secure-traffic-dashboard' ); ?></li>
-		<li><?php esc_html_e( 'Use strong, unique passwords and a password manager; never reuse credentials.', 'secure-traffic-dashboard' ); ?></li>
-		<li><?php esc_html_e( 'Keep WordPress core, themes and plugins updated; remove anything unused.', 'secure-traffic-dashboard' ); ?></li>
-		<li><?php esc_html_e( 'Hide or rename the default login URL (/wp-login.php) to cut automated brute-force noise.', 'secure-traffic-dashboard' ); ?></li>
-		<li><?php esc_html_e( 'Limit login attempts (enabled here) and consider a CAPTCHA on the login form.', 'secure-traffic-dashboard' ); ?></li>
-		<li><?php esc_html_e( 'Put your site behind a CDN/WAF such as Cloudflare for edge filtering and DDoS protection.', 'secure-traffic-dashboard' ); ?></li>
-		<li><?php esc_html_e( 'Disable file editing in wp-admin (define DISALLOW_FILE_EDIT) and restrict file permissions.', 'secure-traffic-dashboard' ); ?></li>
-		<li><?php esc_html_e( 'Take regular off-site backups and test that you can restore them.', 'secure-traffic-dashboard' ); ?></li>
-	</ul>
+	<h3><span class="dashicons dashicons-lightbulb"></span> <?php esc_html_e( 'Harden this site', 'secure-traffic-dashboard' ); ?></h3>
+	<p>
+		<?php esc_html_e( 'Blocking traffic is only half the job. The Status tab scores your configuration, WordPress version, pending updates and hardening measures, and fixes most of what it finds in one click.', 'secure-traffic-dashboard' ); ?>
+	</p>
+	<a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=secure-traffic-dashboard&tab=status' ) ); ?>">
+		<?php esc_html_e( 'Open the Status tab', 'secure-traffic-dashboard' ); ?>
+	</a>
 </div>

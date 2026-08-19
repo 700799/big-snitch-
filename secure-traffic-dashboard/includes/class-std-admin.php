@@ -187,10 +187,10 @@ class STD_Admin {
 			'std-admin',
 			'STD_DATA',
 			array(
-				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'std_ajax' ),
-				'monitor' => (bool) STD_Settings::get( 'monitor_only' ),
-				'i18n'    => array(
+				'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
+				'nonce'    => wp_create_nonce( 'std_ajax' ),
+				'monitor'  => (bool) STD_Settings::get( 'monitor_only' ),
+				'i18n'     => array(
 					'confirmBlock'   => __( 'Block this IP address?', 'secure-traffic-dashboard' ),
 					'confirmUnblock' => __( 'Remove this block?', 'secure-traffic-dashboard' ),
 					'loading'        => __( 'Loading…', 'secure-traffic-dashboard' ),
@@ -202,6 +202,16 @@ class STD_Admin {
 					'failed'         => __( 'Failed', 'secure-traffic-dashboard' ),
 					'next'           => __( 'Next', 'secure-traffic-dashboard' ),
 					'finish'         => __( 'Finish', 'secure-traffic-dashboard' ),
+					'confirmEnforce' => __( 'Turn off monitor-only mode? The firewall will start blocking matching requests immediately.', 'secure-traffic-dashboard' ),
+					'fix'            => __( 'Fix this', 'secure-traffic-dashboard' ),
+					'fixing'         => __( 'Applying…', 'secure-traffic-dashboard' ),
+					'fixed'          => __( 'Applied. Your security score has been updated.', 'secure-traffic-dashboard' ),
+				),
+				'statuses' => array(
+					'good' => __( 'Good', 'secure-traffic-dashboard' ),
+					'warn' => __( 'Review', 'secure-traffic-dashboard' ),
+					'bad'  => __( 'Action needed', 'secure-traffic-dashboard' ),
+					'info' => __( 'Info', 'secure-traffic-dashboard' ),
 				),
 			)
 		);

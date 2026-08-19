@@ -92,6 +92,22 @@ $checkbox = function ( $key, $label, $settings, $opt, $desc = '' ) {
 		</div>
 
 		<div class="std-panel">
+			<h2><?php esc_html_e( 'Hardening', 'secure-traffic-dashboard' ); ?></h2>
+			<p class="description">
+				<?php esc_html_e( 'Each measure closes a known WordPress attack surface. They apply immediately, even in monitor-only mode, because they change configuration rather than block individual requests.', 'secure-traffic-dashboard' ); ?>
+			</p>
+			<?php
+			$checkbox( 'harden_disable_xmlrpc', __( 'Disable XML-RPC', 'secure-traffic-dashboard' ), $settings, $opt, __( 'Closes a route that allows many password guesses per request. Leave off if you use Jetpack or the WordPress mobile apps.', 'secure-traffic-dashboard' ) );
+			$checkbox( 'harden_block_enumeration', __( 'Block user enumeration', 'secure-traffic-dashboard' ), $settings, $opt, __( 'Redirects /?author=1 probes and hides the REST users list from logged-out visitors. Themes that show author archives by ID may be affected.', 'secure-traffic-dashboard' ) );
+			$checkbox( 'harden_security_headers', __( 'Send security headers', 'secure-traffic-dashboard' ), $settings, $opt, __( 'Adds X-Frame-Options, X-Content-Type-Options and Referrer-Policy. Any header your server already sends is left untouched.', 'secure-traffic-dashboard' ) );
+			$checkbox( 'harden_hide_version', __( 'Hide the WordPress version', 'secure-traffic-dashboard' ), $settings, $opt, __( 'Removes the generator tag and the core version from asset URLs so scanners cannot fingerprint your install.', 'secure-traffic-dashboard' ) );
+			$checkbox( 'harden_disable_file_edit', __( 'Disable the theme and plugin file editors', 'secure-traffic-dashboard' ), $settings, $opt, __( 'Stops a stolen admin login from editing PHP directly. A DISALLOW_FILE_EDIT setting in wp-config.php always takes precedence.', 'secure-traffic-dashboard' ) );
+			$checkbox( 'harden_generic_login_error', __( 'Use a generic login error message', 'secure-traffic-dashboard' ), $settings, $opt, __( 'Stops failed logins from revealing whether a username exists. Password-reset messages are unaffected.', 'secure-traffic-dashboard' ) );
+			$checkbox( 'harden_disable_app_passwords', __( 'Disable application passwords', 'secure-traffic-dashboard' ), $settings, $opt, __( 'Removes an alternative credential path. Leave off if an app or integration authenticates to the REST API.', 'secure-traffic-dashboard' ) );
+			?>
+		</div>
+
+		<div class="std-panel">
 			<h2><?php esc_html_e( 'GeoIP', 'secure-traffic-dashboard' ); ?></h2>
 			<?php $checkbox( 'geoip_enabled', __( 'Enable geolocation lookups', 'secure-traffic-dashboard' ), $settings, $opt ); ?>
 			<?php $checkbox( 'geoip_trust_headers', __( 'Use CDN/proxy country headers when available (offline, instant)', 'secure-traffic-dashboard' ), $settings, $opt, __( 'Reads headers like Cloudflare CF-IPCountry or CloudFront-Viewer-Country. No external request, no data to bundle.', 'secure-traffic-dashboard' ) ); ?>

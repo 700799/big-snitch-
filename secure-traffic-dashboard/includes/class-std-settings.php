@@ -44,53 +44,72 @@ class STD_Settings {
 	public static function defaults() {
 		return array(
 			// Master / mode.
-			'monitor_only'        => 1,   // 1 = log only, never block.
-			'log_traffic'         => 1,
-			'log_logins'          => 1,
-			'log_outbound'        => 1,
+			'monitor_only'                 => 1,   // 1 = log only, never block.
+			'log_traffic'                  => 1,
+			'log_logins'                   => 1,
+			'log_outbound'                 => 1,
 
 			// Sensitivity: low|medium|high. Higher levels log more (incl. assets).
-			'sensitivity'         => 'medium',
+			'sensitivity'                  => 'medium',
 
 			// Retention in days for raw events (0 = keep forever).
-			'retention_days'      => 30,
+			'retention_days'               => 30,
 
 			// Firewall.
-			'firewall_enabled'    => 1,
-			'block_bad_patterns'  => 1,
-			'bruteforce_enabled'  => 1,
-			'login_max_attempts'  => 5,
-			'login_window'        => 300,   // seconds.
-			'login_lockout'       => 900,   // seconds.
+			'firewall_enabled'             => 1,
+			'block_bad_patterns'           => 1,
+			'bruteforce_enabled'           => 1,
+			'login_max_attempts'           => 5,
+			'login_window'                 => 300,   // seconds.
+			'login_lockout'                => 900,   // seconds.
 
 			// GeoIP. Offline-first: 'headers' reads CDN/proxy country headers and
 			// makes no external request. External providers are opt-in.
-			'geoip_enabled'       => 1,
-			'geoip_trust_headers' => 1,
-			'geoip_provider'      => 'headers', // headers|ip-api|maxmind.
-			'geoip_api_key'       => '',
+			'geoip_enabled'                => 1,
+			'geoip_trust_headers'          => 1,
+			'geoip_provider'               => 'headers', // headers|ip-api|maxmind.
+			'geoip_api_key'                => '',
 
 			// Network / proxy.
-			'trust_proxy'         => 0,
-			'proxy_header'        => 'X-Forwarded-For',
+			'trust_proxy'                  => 0,
+			'proxy_header'                 => 'X-Forwarded-For',
 
 			// Whitelists (newline-separated, parsed into arrays on read).
-			'whitelist_ips'       => '',
-			'whitelist_countries' => '',
-			'blocked_countries'   => '',
+			'whitelist_ips'                => '',
+			'whitelist_countries'          => '',
+			'blocked_countries'            => '',
 
 			// Email alerts.
-			'alerts_enabled'      => 0,
-			'alert_threshold'     => 50,    // failed logins per hour.
-			'alert_email'         => '',
+			'alerts_enabled'               => 0,
+			'alert_threshold'              => 50,    // failed logins per hour.
+			'alert_email'                  => '',
 
 			// Scheduled digest report.
-			'digest_frequency'    => 'off', // off|daily|weekly.
-			'digest_email'        => '',
+			'digest_frequency'             => 'off', // off|daily|weekly.
+			'digest_email'                 => '',
+
+			// Hardening. All off by default so upgrading never changes how an
+			// existing site behaves; each is enforced by STD_Hardening.
+			'harden_disable_xmlrpc'        => 0,
+			'harden_block_enumeration'     => 0,
+			'harden_hide_version'          => 0,
+			'harden_security_headers'      => 0,
+			'harden_disable_file_edit'     => 0,
+			'harden_generic_login_error'   => 0,
+			'harden_disable_app_passwords' => 0,
 
 			// Cleanup.
-			'delete_on_uninstall' => 0,
+			'delete_on_uninstall'          => 0,
 		);
+	}
+
+	/**
+	 * Clear the in-request settings cache so the next read hits the option.
+	 *
+	 * @return void
+	 */
+	public static function flush_cache() {
+		self::$cache = null;
 	}
 
 	/**
@@ -187,6 +206,13 @@ class STD_Settings {
 			'geoip_trust_headers',
 			'trust_proxy',
 			'alerts_enabled',
+			'harden_disable_xmlrpc',
+			'harden_block_enumeration',
+			'harden_hide_version',
+			'harden_security_headers',
+			'harden_disable_file_edit',
+			'harden_generic_login_error',
+			'harden_disable_app_passwords',
 			'delete_on_uninstall',
 		);
 		foreach ( $checkboxes as $cb ) {

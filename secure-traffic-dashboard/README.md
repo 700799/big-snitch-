@@ -19,7 +19,8 @@ impact**.
 | **GeoIP** | Offline-first via CDN/proxy country headers; optional `ip-api.com` / MaxMind providers (off by default) |
 | **Analytics** | In-house time-series charts (24h/7d/30d), top IPs/countries/endpoints, dot-grid origin map |
 | **Mitigation** | IP/country blocking, brute-force lockout, rate limiting, conservative bad-pattern firewall |
-| **Status** | 0–100 security posture score with prioritized recommendations |
+| **Status** | 0–100 posture score over plugin config, hardening measures and the WordPress environment (updates, PHP version, debug mode, default `admin` account, table prefix, inactive plugins), worst-first, with one-click fixes |
+| **Hardening** | Disable XML-RPC, block user enumeration, security headers, hide WP version, disable file editors, generic login errors, disable application passwords — all opt-in |
 | **Impact** | Before/after failed-login comparison with % reduction |
 | **Reports** | Branded printable report (Print→PDF), scheduled email digest, CSV / JSON export |
 | **UX** | Toasts, loading skeletons, empty states, help tips, multi-step wizard, "At a glance" widget, dark mode |
@@ -46,6 +47,8 @@ secure-traffic-dashboard/
 │   ├── class-std-login-monitor.php    # Login success/failure + auth gating
 │   ├── class-std-firewall.php     # Block enforcement, signatures, brute-force
 │   ├── class-std-mitigation.php   # Block list CRUD, whitelist, CIDR matching
+│   ├── class-std-hardening.php    # Opt-in hardening measures (XML-RPC, headers, enumeration…)
+│   ├── class-std-health.php       # Posture checks, scoring, one-click fix map
 │   ├── class-std-metrics.php      # Aggregation cron, summaries, before/after, purge
 │   ├── class-std-ajax.php         # Secured AJAX endpoints
 │   ├── class-std-export.php       # CSV/JSON streaming

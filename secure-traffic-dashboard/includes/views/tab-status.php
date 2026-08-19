@@ -33,8 +33,8 @@ $status_meta = array(
 ?>
 <div class="std-grid-2">
 	<div class="std-panel std-score-panel">
-		<div class="std-score std-score-<?php echo esc_attr( $band ); ?>" style="--std-score: <?php echo esc_attr( $score ); ?>;">
-			<span class="std-score-num"><?php echo esc_html( $score ); ?></span>
+		<div id="std-score-ring" class="std-score std-score-<?php echo esc_attr( $band ); ?>" style="--std-score: <?php echo esc_attr( $score ); ?>;">
+			<span class="std-score-num" id="std-score-num"><?php echo esc_html( $score ); ?></span>
 			<span class="std-score-unit">/100</span>
 		</div>
 		<h3><?php esc_html_e( 'Security posture', 'secure-traffic-dashboard' ); ?></h3>
@@ -45,14 +45,15 @@ $status_meta = array(
 
 	<div class="std-panel">
 		<h3><?php esc_html_e( 'Recommendations', 'secure-traffic-dashboard' ); ?></h3>
-		<ul class="std-health-list">
+		<ul class="std-health-list" id="std-health-list">
 			<?php foreach ( $items as $item ) : ?>
 				<?php
 				$st   = isset( $item['status'] ) ? $item['status'] : 'info';
 				$icon = isset( $status_meta[ $st ] ) ? $status_meta[ $st ][0] : 'dashicons-info';
 				$lbl  = isset( $status_meta[ $st ] ) ? $status_meta[ $st ][1] : '';
+				$id   = isset( $item['id'] ) ? $item['id'] : '';
 				?>
-				<li class="std-health-<?php echo esc_attr( $st ); ?>">
+				<li class="std-health-<?php echo esc_attr( $st ); ?>" data-id="<?php echo esc_attr( $id ); ?>">
 					<span class="dashicons <?php echo esc_attr( $icon ); ?>"></span>
 					<div class="std-health-body">
 						<strong><?php echo esc_html( $item['label'] ); ?>
@@ -60,6 +61,11 @@ $status_meta = array(
 						</strong>
 						<span class="std-health-advice"><?php echo esc_html( $item['advice'] ); ?></span>
 					</div>
+					<?php if ( ! empty( $item['fix'] ) ) : ?>
+						<button type="button" class="button button-small std-fix-btn" data-id="<?php echo esc_attr( $id ); ?>">
+							<?php esc_html_e( 'Fix this', 'secure-traffic-dashboard' ); ?>
+						</button>
+					<?php endif; ?>
 				</li>
 			<?php endforeach; ?>
 		</ul>

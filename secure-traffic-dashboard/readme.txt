@@ -4,7 +4,7 @@ Tags: security, firewall, login security, traffic, monitoring, brute force, geoi
 Requires at least: 5.6
 Tested up to: 6.5
 Requires PHP: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,8 +23,9 @@ SecureTraffic Dashboard gives you a single, clean admin screen (WP Admin → Sec
 * **Frequency analytics** – in-house charts for the last 24h / 7 days / 30 days, plus top IPs, top countries and most-targeted endpoints, and a self-drawn world map of origins.
 * **Offline-first geolocation** – country is read from CDN/proxy headers (Cloudflare, CloudFront, …) with no external request; optional ip-api.com / MaxMind providers are off by default.
 * **Mitigation & firewall** – block IPs (temporary/permanent), block countries, brute-force lockout, rate limiting, and conservative bad-pattern rules (SQLi/XSS/traversal). One-click block/unblock from the dashboard.
-* **Security posture (Status tab)** – a 0–100 score with prioritized, actionable recommendations.
-* **Recommendations panel** – actionable breach-avoidance advice (2FA, strong passwords, updates, hiding the login URL, Cloudflare, backups).
+* **Security posture (Status tab)** – a 0–100 score built from your plugin configuration, your hardening measures *and* the WordPress environment itself: pending core/plugin/theme updates, PHP version support, debug mode, a default "admin" account, table prefix, inactive plugins and HTTPS. Findings are ordered worst-first.
+* **One-click hardening** – most recommendations carry a "Fix this" button that applies the change and updates your score without leaving the page.
+* **Hardening measures** – disable XML-RPC, block user enumeration (`/?author=1` probes and the REST users list), send security headers (X-Frame-Options, X-Content-Type-Options, Referrer-Policy), hide the WordPress version, disable the theme/plugin file editors, use a generic login error, and disable application passwords. All off by default and independent of monitor-only mode.
 * **Before & after impact** – tracks failed logins before vs. after you enable mitigation and shows the percentage reduction.
 * **Reporting** – branded printable report (Print / Save as PDF), scheduled email digest (daily/weekly), and CSV / JSON export.
 * **Email alerts** – get notified when failed-login activity exceeds a threshold.
@@ -83,6 +84,13 @@ Events live in four custom tables (`{prefix}std_traffic`, `std_logins`, `std_blo
 
 == Changelog ==
 
+= 1.2.0 =
+* New Hardening module with seven opt-in measures: disable XML-RPC, block user enumeration, send security headers, hide the WordPress version, disable the file editors, generic login errors, and disable application passwords. All default to off and take effect even in monitor-only mode.
+* The Status tab now assesses the WordPress environment, not just the plugin: pending core, plugin and theme updates, PHP version support, WP_DEBUG, a default "admin" account, the database table prefix and inactive plugins.
+* Most recommendations are now fixable in one click from the Status tab, which updates the score in place.
+* Recommendations are sorted worst-first, and standing advice (2FA, strong passwords, off-site backups, edge WAF) has moved from the Mitigation tab into the Status list.
+* Note: because 1.2.0 checks considerably more, your score may drop after upgrading even though nothing about your site changed. Work the list from the top.
+
 = 1.1.0 =
 * Now 100% dependency-free: removed Chart.js, Leaflet and the OpenStreetMap tile service. Charts and the world map are rendered by our own lightweight, in-house canvas modules. No third-party code, no external CDN, no runtime tile requests.
 * Geolocation is offline-first: country is read from CDN/proxy headers (Cloudflare, CloudFront, etc.) with no external request. External API providers (ip-api, MaxMind) are now optional and off by default.
@@ -97,6 +105,9 @@ Events live in four custom tables (`{prefix}std_traffic`, `std_logins`, `std_blo
 * Initial release: dashboard, traffic & login logging, GeoIP, analytics, firewall/mitigation, before/after reports, CSV/JSON export, email alerts, quick-start wizard.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds one-click site hardening and much deeper posture checks. Nothing is enabled automatically; visit the Status tab and work the list from the top. Your score may drop because more is now being checked.
 
 = 1.1.0 =
 Dependency-free release: in-house charts/map replace Chart.js and Leaflet, and geolocation is now offline-first. No action required; review the new Status tab and Scheduled Digest settings.

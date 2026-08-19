@@ -71,6 +71,9 @@ class STD_Plugin {
 		( new STD_Traffic_Monitor() )->hooks();
 		( new STD_Login_Monitor() )->hooks();
 
+		// Hardening measures apply to every request type, not just the admin.
+		( new STD_Hardening() )->hooks();
+
 		// Admin UI + AJAX + export (admin context only for the UI pieces).
 		if ( is_admin() ) {
 			( new STD_Admin() )->hooks();
